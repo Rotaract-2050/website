@@ -26,7 +26,8 @@ only, no host mounts, its own volume and secrets.
 | Variable | Notes |
 |---|---|
 | `GITHUB_BRANCH` | branch this instance serves; also the Mongo namespace |
-| `GITHUB_PERSONAL_ACCESS_TOKEN` | token that commits editor saves (contents:write on the website repo) |
+| `GITHUB_APP_ID`, `GITHUB_APP_INSTALLATION_ID`, `GITHUB_APP_PRIVATE_KEY_FILE` | prod: commit as the GitHub App `rotaract2050-cms` (Contents read/write, installed on this repo only, in the bypass list of main's ruleset). The key is a file mounted read-only into the container (a multi-line PEM can't go in an env file); hourly tokens are renewed by `github-auth.ts`. When set, they win over the PAT |
+| `GITHUB_PERSONAL_ACCESS_TOKEN` | preview: fine-grained token with contents:write on this repo, used as is |
 | `GITHUB_WEBHOOK_SECRET` | HMAC secret of the push webhook, ≥ 32 chars |
 | `MONGODB_URI` | Mongo holding the index (`tinacms` db) and the allowlist |
 | `TINA_READ_TOKEN` | read-only token the Worker sends as `X-API-KEY`, ≥ 32 chars; identical on every instance (Worker secrets are shared by prod and preview versions) |

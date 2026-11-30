@@ -2,6 +2,7 @@ import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { extname, join, resolve, sep } from 'node:path';
 import { readBody } from './body';
+import { githubToken } from './github-auth';
 
 // Repo-backed media for the self-hosted admin (Tina refuses `media.tina` without Tina Cloud). Files stay in
 // public/uploads/ of the website repo, as before: uploads and deletes are commits through the GitHub contents API,
@@ -27,7 +28,6 @@ const GH = {
 	owner: process.env.GITHUB_OWNER || 'Rotaract-2050',
 	repo: process.env.GITHUB_REPO || 'website',
 	branch: process.env.GITHUB_BRANCH || 'main',
-	token: process.env.GITHUB_PERSONAL_ACCESS_TOKEN || '',
 };
 
 class HttpError extends Error {
@@ -92,11 +92,12 @@ const toMedia = (directory: string, filename: string) => {
 };
 
 async function github(method: string, path: string, body?: unknown) {
-	if (!GH.token) throw new HttpError(503, 'GitHub token not configured');
+	const token = await githubToken();
+	if (!token) throw new HttpError(503, 'GitHub token not configured');
 	const res = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/public/uploads/${path}`, {
 		method,
 		headers: {
-			Authorization: `Bearer ${GH.token}`,
+			Authorization: `Bearer ${token}`,
 			Accept: 'application/vnd.github+json',
 			'X-GitHub-Api-Version': '2022-11-28',
 			'User-Agent': 'rotaract2050-cms',
