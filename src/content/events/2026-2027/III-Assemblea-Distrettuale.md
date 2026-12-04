@@ -74,12 +74,12 @@ schedule:
   - time: '17:50'
     title: "RYE e NGSE: dallo scambio all'impatto"
     titleEn: "RYE and NGSE: from exchange to impact"
-    speaker: Virginio Tagliabue - DYEC Distretto 2050 · Maria Laura Beltrami - DNGSEC Distretto 2050
-    speakerEn: Virginio Tagliabue - DYEC District 2050 · Maria Laura Beltrami - DNGSEC District 2050
-  - time: '18:10'
+    speaker: Virginio Tagliabue - DYEC Distretto 2050 · Maria Laura Beltrami - DNGSEC Distretto 2050 · Letizia Ricci Maccarini - Country Representatives E.R.I.C. · Sofia Somenzi - Delegato Scambio Giovani
+    speakerEn: Virginio Tagliabue - DYEC District 2050 · Maria Laura Beltrami - DNGSEC District 2050 · Letizia Ricci Maccarini - E.R.I.C. Country Representatives · Sofia Somenzi - Youth Exchange Delegate
+  - time: '18:20'
     title: Varie ed eventuali
     titleEn: Any other business
-  - time: '18:20'
+  - time: '18:25'
     title: Chiusura dell'Assemblea Distrettuale
     titleEn: District Assembly closes
   - time: '19:00'
